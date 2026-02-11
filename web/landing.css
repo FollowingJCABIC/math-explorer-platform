@@ -1,0 +1,239 @@
+:root {
+  --bg-0: #f4f6ef;
+  --bg-1: #e7f0eb;
+  --ink-0: #171a12;
+  --ink-1: #4f5544;
+  --line: rgba(23, 26, 18, 0.12);
+  --brand: #1a5a4a;
+  --accent: #9e5120;
+  --ok: #176241;
+  --warn: #95520d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Space Grotesk", "Avenir Next", "Gill Sans", sans-serif;
+  color: var(--ink-0);
+  background: radial-gradient(circle at 10% 0%, var(--bg-1), transparent 36%),
+    linear-gradient(180deg, #fffefb, var(--bg-0));
+}
+
+.landing {
+  width: min(1120px, 94vw);
+  margin: 1.8rem auto 3rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.hero {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 1rem 1.1rem;
+  background: rgba(255, 255, 255, 0.82);
+}
+
+.eyebrow {
+  margin: 0;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  color: var(--brand);
+  font-weight: 700;
+}
+
+h1 {
+  margin: 0.25rem 0 0.5rem;
+  font-size: clamp(1.8rem, 4vw, 2.9rem);
+}
+
+h2 {
+  margin: 0 0 0.65rem;
+  font-size: 1.2rem;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--ink-1);
+  max-width: 72ch;
+}
+
+.status-line {
+  margin: 0.7rem 0 0;
+  padding: 0.45rem 0.6rem;
+  border-left: 3px solid rgba(26, 90, 74, 0.45);
+  background: rgba(26, 90, 74, 0.08);
+  border-radius: 4px;
+  font-size: 0.88rem;
+}
+
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 0.95rem 1rem 1.05rem;
+  background: rgba(255, 255, 255, 0.82);
+}
+
+.room-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.7rem;
+}
+
+.room-card {
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.72rem;
+  background: #fcfdfb;
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+.room-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(19, 22, 16, 0.1);
+}
+
+.room-card h3 {
+  margin: 0 0 0.3rem;
+  color: var(--brand);
+}
+
+.room-card p {
+  margin: 0.28rem 0;
+  line-height: 1.35;
+  font-size: 0.9rem;
+  color: var(--ink-1);
+}
+
+.room-status {
+  font-family: "IBM Plex Mono", "Fira Mono", monospace;
+  font-size: 0.79rem;
+}
+
+.all-room h3 {
+  color: var(--accent);
+}
+
+.room-ready .room-status {
+  color: var(--ok);
+}
+
+.room-offline .room-status {
+  color: var(--warn);
+}
+
+.link-grid {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.link-grid a {
+  color: var(--brand);
+  text-decoration: none;
+  border: 1px solid rgba(26, 90, 74, 0.25);
+  border-radius: 999px;
+  padding: 0.3rem 0.62rem;
+  font-weight: 600;
+  font-size: 0.86rem;
+  background: rgba(26, 90, 74, 0.08);
+}
+
+@media (max-width: 660px) {
+  .landing {
+    width: min(95vw, 620px);
+    margin-top: 1rem;
+  }
+
+  .hero,
+  .panel {
+    border-radius: 12px;
+    padding: 0.85rem;
+  }
+}
+
+/* Crimson/Black/Gold Theme Override */
+:root {
+  --bg-0: #1b0007;
+  --bg-1: #0d0003;
+  --ink-0: #ffe6b0;
+  --ink-1: #d8b570;
+  --line: rgba(245, 191, 81, 0.34);
+  --brand: #ff3047;
+  --accent: #f5bf51;
+  --ok: #ffd071;
+  --warn: #ff9950;
+  --cross-overlay: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cg stroke='%23f5bf51' stroke-opacity='0.18' stroke-width='1.5'%3E%3Cline x1='18' y1='10' x2='18' y2='26'/%3E%3Cline x1='10' y1='18' x2='26' y2='18'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+body {
+  background: radial-gradient(circle at 12% -4%, rgba(255, 53, 53, 0.34), transparent 44%),
+    radial-gradient(circle at 90% 0%, rgba(245, 191, 81, 0.18), transparent 42%),
+    linear-gradient(160deg, #2d000c, #120005 56%, #060203);
+  color: var(--ink-0);
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: var(--cross-overlay);
+  background-size: 30px 30px;
+  opacity: 0.34;
+  z-index: 0;
+}
+
+.landing {
+  position: relative;
+  z-index: 1;
+}
+
+.hero,
+.panel,
+.room-card {
+  border-color: var(--line) !important;
+  background-image: linear-gradient(155deg, rgba(56, 0, 16, 0.94), rgba(20, 0, 7, 0.94)),
+    var(--cross-overlay) !important;
+  background-size: auto, 32px 32px !important;
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.36);
+}
+
+.subtitle,
+.room-card p,
+.status-line,
+.room-status {
+  color: var(--ink-1) !important;
+}
+
+.eyebrow,
+.room-card h3,
+.link-grid a,
+.status-line {
+  color: var(--accent) !important;
+}
+
+.status-line {
+  border-left-color: rgba(245, 191, 81, 0.62) !important;
+  background: rgba(245, 191, 81, 0.12) !important;
+}
+
+.all-room h3 {
+  color: #ff5a6c !important;
+}
+
+.link-grid a {
+  border-color: rgba(245, 191, 81, 0.4) !important;
+  background: rgba(245, 191, 81, 0.1) !important;
+}

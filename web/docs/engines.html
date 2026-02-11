@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Math Explorer Docs - Engines</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/docs/style.css" />
+  </head>
+  <body>
+    <div class="docs-layout">
+      <aside class="docs-sidebar">
+        <h2 class="brand">Math Explorer Docs</h2>
+        <p class="sidebar-meta">Readable guide for students and instructors.</p>
+        <nav>
+          <ul class="nav-list">
+            <li><a href="/docs/index.html">Tutorial</a></li>
+            <li><a href="/docs/operations.html">Operation Reference</a></li>
+            <li><a class="active" href="/docs/engines.html">Engine Guide</a></li>
+            <li><a href="/docs/interfaces-basics.html">Interface Guide I</a></li>
+            <li><a href="/docs/interfaces-workflows.html">Interface Guide II</a></li>
+          </ul>
+        </nav>
+        <a class="home-link" href="/">Back To App</a>
+      </aside>
+
+      <main class="docs-main">
+        <h1>Engine Guide (SageMath, PARI/GP, SymPy, Python)</h1>
+        <p class="muted">
+          The app can run one query through multiple math backends. Use this page
+          to understand what each engine is good at.
+        </p>
+
+        <h2>Current Status On This Machine</h2>
+        <p id="engine-summary" class="muted">Checking engine availability...</p>
+        <div id="engine-status" class="card-grid"></div>
+
+        <h2>Engine Roles</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Engine</th>
+              <th>Best For</th>
+              <th>Sample Query</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Python Numeric</strong></td>
+              <td>Fast arithmetic, basic number theory, fallback mode</td>
+              <td><code>gcd</code> with <code>84,18</code></td>
+            </tr>
+            <tr>
+              <td><strong>SymPy</strong></td>
+              <td>Symbolic algebra/calculus in pure Python</td>
+              <td><code>differentiate</code> with <code>sin(x^2) + x^3</code></td>
+            </tr>
+            <tr>
+              <td><strong>SageMath</strong></td>
+              <td>Broad CAS + number theory + algebra ecosystem</td>
+              <td><code>solve</code> with <code>x^3 - 2 = 0</code></td>
+            </tr>
+            <tr>
+              <td><strong>PARI/GP</strong></td>
+              <td>Number theory depth and speed</td>
+              <td><code>is_prime</code> with <code>104729</code></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>Install Hints</h2>
+        <p class="muted">Install once, then refresh the app and engines appear automatically.</p>
+        <div class="card-grid">
+          <article class="card">
+            <h3>SymPy</h3>
+            <p class="code">python3 -m pip install sympy</p>
+          </article>
+          <article class="card">
+            <h3>SageMath</h3>
+            <p class="code">brew install --cask sagemath</p>
+            <p class="muted">Alternative: official Sage installer.</p>
+          </article>
+          <article class="card">
+            <h3>PARI/GP</h3>
+            <p class="code">brew install pari</p>
+          </article>
+        </div>
+
+        <h2>Recommended Classroom Pipeline</h2>
+        <ol class="step-list">
+          <li>Run with all available engines selected.</li>
+          <li>Treat matching answers as confidence boost.</li>
+          <li>If results differ, inspect assumptions and domains.</li>
+          <li>Ask students which engine they trust and why.</li>
+        </ol>
+      </main>
+    </div>
+
+    <script>
+      async function loadEngineStatus() {
+        const summary = document.getElementById("engine-summary");
+        const target = document.getElementById("engine-status");
+        try {
+          const response = await fetch("/api/engines");
+          if (!response.ok) {
+            throw new Error("Unable to read engine status.");
+          }
+          const payload = await response.json();
+          const engines = payload.engines || [];
+          const availableCount = engines.filter((x) => x.available).length;
+          summary.textContent =
+            availableCount +
+            " of " +
+            engines.length +
+            " engine(s) available now.";
+          target.innerHTML = engines
+            .map((engine) => {
+              const state = engine.available ? "Ready" : "Offline";
+              const reason = engine.available
+                ? ""
+                : `<p class="muted">Reason: ${engine.unavailable_reason || "unknown"}</p>`;
+              const ops = (engine.capabilities || []).join(", ");
+              return `
+                <article class="card">
+                  <h3>${engine.name}</h3>
+                  <p><strong>Status:</strong> ${state}</p>
+                  <p class="muted"><strong>Ops:</strong> ${ops}</p>
+                  ${reason}
+                </article>
+              `;
+            })
+            .join("");
+        } catch (error) {
+          summary.textContent =
+            "Could not read engine status from API. Check server startup.";
+          target.innerHTML = "";
+        }
+      }
+
+      loadEngineStatus();
+    </script>
+  </body>
+</html>

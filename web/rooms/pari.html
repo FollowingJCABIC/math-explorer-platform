@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PARI/GP Room - Math Explorer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/rooms/room.css" />
+  </head>
+  <body data-room-engine="pari">
+    <div class="room-layout">
+      <aside class="sidebar">
+        <h2 class="brand">PARI/GP Room</h2>
+        <p class="muted">Number theory depth and arithmetic speed.</p>
+        <ul class="nav-links">
+          <li><a href="/">Back To Landing</a></li>
+          <li><a href="/rooms/all.html">All Engines Lab</a></li>
+          <li><a href="/docs/operations.html">Operation Reference</a></li>
+          <li><a href="/docs/engines.html">Engine Setup</a></li>
+          <li><a href="/docs/interfaces-basics.html">Interface Guide I</a></li>
+          <li><a href="/docs/interfaces-workflows.html">Interface Guide II</a></li>
+        </ul>
+        <div class="docs-box">
+          <h3>Find More Functions</h3>
+          <a href="https://pari.math.u-bordeaux.fr/doc.html" target="_blank" rel="noreferrer">PARI/GP documentation</a>
+          <div class="tools-links">
+            <a href="https://pari.math.u-bordeaux.fr/dochtml/html-stable/Arithmetic_functions.html" target="_blank" rel="noreferrer">Arithmetic functions</a>
+            <a href="https://pari.math.u-bordeaux.fr/dochtml/html-stable/Programming_in_GP__control_statements.html" target="_blank" rel="noreferrer">GP programming</a>
+          </div>
+        </div>
+      </aside>
+
+      <main class="content">
+        <header class="hero">
+          <p class="eyebrow">Engine Room</p>
+          <h1>PARI/GP Room</h1>
+          <p class="muted">
+            Best for integer arithmetic, primality, factoring, and number-theory experiments.
+          </p>
+          <p id="engine-status-line" class="hero-status">Loading engine status...</p>
+        </header>
+
+        <section class="intro-panel">
+          <h2>Page Introduction</h2>
+          <p class="muted">
+            This room has six interfaces: Computation Window, Results, Visual Windows,
+            Command Finder, Notebook Runner, and Exploration Notebook.
+          </p>
+          <details class="nested-intro" open>
+            <summary>Interface Summary (Nested)</summary>
+            <details open>
+              <summary>Core run flow</summary>
+              <ol class="step-list">
+                <li>Run one query in Computation Window.</li>
+                <li>Inspect status and timing in Results.</li>
+                <li>Render one curve and one surface.</li>
+              </ol>
+            </details>
+            <details>
+              <summary>Study flow</summary>
+              <ol class="step-list">
+                <li>Use Command Finder to load a starter command.</li>
+                <li>Run a multi-cell script in Notebook Runner.</li>
+                <li>Save notes and export from Exploration Notebook.</li>
+              </ol>
+            </details>
+          </details>
+          <div class="intro-links">
+            <a href="/docs/interfaces-basics.html">Interface Guide I</a>
+            <a href="/docs/interfaces-workflows.html">Interface Guide II</a>
+          </div>
+        </section>
+
+        <section>
+          <h2>Tutorial</h2>
+          <ol class="step-list">
+            <li>Use <strong>is_prime</strong>, <strong>factor</strong>, <strong>gcd</strong>, <strong>lcm</strong>.</li>
+            <li>Test large integers and compare timing with Python room.</li>
+            <li>Use All Engines Lab to validate results across systems.</li>
+            <li>Explore PARI docs to find deeper number-theory functions.</li>
+          </ol>
+          <p class="hint">
+            PARI/GP room focuses on number theory. Symbolic calculus support is intentionally limited.
+          </p>
+        </section>
+
+        <section>
+          <h2>Computation Window</h2>
+          <form id="run-form">
+            <div class="control-grid">
+              <label>
+                Operation
+                <select id="operation"></select>
+              </label>
+              <label>
+                Variable
+                <input id="variable" value="x" />
+              </label>
+            </div>
+            <label>
+              Query
+              <textarea id="query"></textarea>
+            </label>
+            <p id="operation-tip" class="operation-tip"></p>
+            <div id="engine-select-wrap" class="engine-select-wrap"></div>
+            <div class="action-row">
+              <button class="ghost" id="load-example" type="button">Use Suggested Example</button>
+              <button class="primary" type="submit">Run Query</button>
+              <span id="run-status" class="status-text"></span>
+            </div>
+          </form>
+        </section>
+
+        <section>
+          <h2>Results</h2>
+          <div id="results" class="results-grid"></div>
+        </section>
+
+        <section>
+          <h2>Visual Windows</h2>
+          <div class="visual-grid">
+            <article class="visual-card">
+              <h3>Curve Window: y = f(x)</h3>
+              <form id="curve-form">
+                <div class="control-grid">
+                  <label>
+                    Engine
+                    <select id="curve-engine"></select>
+                  </label>
+                  <label>
+                    Variable
+                    <input id="curve-variable" value="x" />
+                  </label>
+                </div>
+                <label>
+                  Expression
+                  <input id="curve-expression" value="x^2 - 7*x + 10" />
+                </label>
+                <div class="inline-fields">
+                  <label>
+                    x min
+                    <input id="curve-x-min" type="number" value="-10" />
+                  </label>
+                  <label>
+                    x max
+                    <input id="curve-x-max" type="number" value="10" />
+                  </label>
+                  <label>
+                    points
+                    <input id="curve-points" type="number" value="220" />
+                  </label>
+                </div>
+                <div class="action-row">
+                  <button class="primary" type="submit">Render Curve</button>
+                </div>
+              </form>
+              <div class="visual-window">
+                <svg id="curve-svg" class="curve-svg"></svg>
+              </div>
+              <p id="curve-status" class="status-text"></p>
+            </article>
+
+            <article class="visual-card">
+              <h3>Surface Window: z = f(x,y)</h3>
+              <form id="surface-form">
+                <div class="control-grid">
+                  <label>
+                    Engine
+                    <select id="surface-engine"></select>
+                  </label>
+                  <label>
+                    x variable
+                    <input id="surface-x-variable" value="x" />
+                  </label>
+                  <label>
+                    y variable
+                    <input id="surface-y-variable" value="y" />
+                  </label>
+                </div>
+                <label>
+                  Expression
+                  <input id="surface-expression" value="x^2 + y^2" />
+                </label>
+                <div class="inline-fields">
+                  <label>
+                    x min
+                    <input id="surface-x-min" type="number" value="-6" />
+                  </label>
+                  <label>
+                    x max
+                    <input id="surface-x-max" type="number" value="6" />
+                  </label>
+                  <label>
+                    y min
+                    <input id="surface-y-min" type="number" value="-6" />
+                  </label>
+                  <label>
+                    y max
+                    <input id="surface-y-max" type="number" value="6" />
+                  </label>
+                  <label>
+                    steps
+                    <input id="surface-steps" type="number" value="40" />
+                  </label>
+                </div>
+                <div class="action-row">
+                  <button class="primary" type="submit">Render Surface</button>
+                </div>
+              </form>
+              <div class="visual-window">
+                <canvas id="surface-canvas" class="surface-canvas"></canvas>
+              </div>
+              <p id="surface-status" class="status-text"></p>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/rooms/room.js" type="module"></script>
+  </body>
+</html>

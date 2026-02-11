@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Math Explorer Docs - Interface Guide II</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/docs/style.css" />
+  </head>
+  <body>
+    <div class="docs-layout">
+      <aside class="docs-sidebar">
+        <h2 class="brand">Math Explorer Docs</h2>
+        <p class="sidebar-meta">Readable guide for students and instructors.</p>
+        <nav>
+          <ul class="nav-list">
+            <li><a href="/docs/index.html">Tutorial</a></li>
+            <li><a href="/docs/operations.html">Operation Reference</a></li>
+            <li><a href="/docs/engines.html">Engine Guide</a></li>
+            <li><a href="/docs/interfaces-basics.html">Interface Guide I</a></li>
+            <li><a class="active" href="/docs/interfaces-workflows.html">Interface Guide II</a></li>
+          </ul>
+        </nav>
+        <a class="home-link" href="/">Back To App</a>
+      </aside>
+
+      <main class="docs-main">
+        <h1>Interface Guide II: Workflows</h1>
+        <p class="muted">
+          This page covers deeper usage patterns for every interface: faster
+          comparisons, cleaner notebook runs, and reproducible exports.
+        </p>
+
+        <div class="hint">
+          Use this when you already know where each button is and want a repeatable
+          routine for projects, classes, and demos.
+        </div>
+
+        <details class="nested-guide" open>
+          <summary>Computation Window Workflow</summary>
+          <details open>
+            <summary>Three-Pass Pattern</summary>
+            <ol class="step-list">
+              <li>Pass 1: run a simple example to validate format.</li>
+              <li>Pass 2: run your real query in one engine room.</li>
+              <li>Pass 3: run same query in All Engines Lab and compare.</li>
+            </ol>
+          </details>
+          <details>
+            <summary>When To Change Variable Names</summary>
+            <ul class="bullet-list">
+              <li>Keep <code>x</code> for one-variable workflows.</li>
+              <li>Switch to <code>t</code> for parametric style expressions.</li>
+              <li>Use consistent symbols before moving into Notebook Runner.</li>
+            </ul>
+          </details>
+        </details>
+
+        <details class="nested-guide">
+          <summary>Results Interpretation Workflow</summary>
+          <details open>
+            <summary>Cross-Engine Sanity Check</summary>
+            <ol class="step-list">
+              <li>Compare status first (ok/error/unavailable).</li>
+              <li>Compare algebraic form second.</li>
+              <li>Compare duration last.</li>
+              <li>Record differences as a note entry.</li>
+            </ol>
+          </details>
+          <details>
+            <summary>If Output Formatting Differs</summary>
+            <p class="guide-note">
+              Different text forms can still represent equivalent math. Keep
+              both outputs in your notebook and validate numerically with a
+              quick <code>evaluate</code> pass.
+            </p>
+          </details>
+        </details>
+
+        <details class="nested-guide">
+          <summary>Visual Windows Workflow</summary>
+          <details open>
+            <summary>Curve Progression</summary>
+            <ol class="step-list">
+              <li>Start with broad range and medium points (200-300).</li>
+              <li>Narrow range around features you care about.</li>
+              <li>Increase points only if the shape needs finer detail.</li>
+            </ol>
+          </details>
+          <details>
+            <summary>Surface Progression</summary>
+            <ol class="step-list">
+              <li>Start with moderate steps (35-45).</li>
+              <li>Adjust axis ranges to isolate ridges/valleys.</li>
+              <li>Increase steps only after bounds are stable.</li>
+            </ol>
+          </details>
+        </details>
+
+        <details class="nested-guide">
+          <summary>Command Finder Workflow</summary>
+          <details open>
+            <summary>Build A Reusable Run Set</summary>
+            <ol class="step-list">
+              <li>Search a concept (example: derivative).</li>
+              <li>Apply one run command and one visual preset.</li>
+              <li>Tweak both manually.</li>
+              <li>Copy final command lines into Notebook Runner.</li>
+            </ol>
+          </details>
+        </details>
+
+        <details class="nested-guide">
+          <summary>Notebook Runner Workflow</summary>
+          <details open>
+            <summary>Recommended Cell Order</summary>
+            <ol class="step-list">
+              <li><code>RUN</code> cells first for symbolic/numeric checks.</li>
+              <li><code>CURVE</code> and <code>SURFACE</code> cells second for visuals.</li>
+              <li><code>NOTE</code> cells after each mini-result group.</li>
+            </ol>
+          </details>
+          <details>
+            <summary>Failure Recovery</summary>
+            <ul class="bullet-list">
+              <li>Parse errors: fix the exact line number reported.</li>
+              <li>Engine errors: rerun line in another engine quickly.</li>
+              <li>Keep note cells for what changed and why.</li>
+            </ul>
+          </details>
+        </details>
+
+        <details class="nested-guide">
+          <summary>Exploration Notebook Workflow</summary>
+          <details open>
+            <summary>Minimal Documentation Standard</summary>
+            <ol class="step-list">
+              <li>One run entry that defines the main question.</li>
+              <li>One visual entry that confirms or challenges it.</li>
+              <li>One note with interpretation and next step.</li>
+              <li>Export Markdown for narrative, JSON for raw data.</li>
+            </ol>
+          </details>
+          <details>
+            <summary>Export Strategy</summary>
+            <ul class="bullet-list">
+              <li>Use Markdown for reports and teaching notes.</li>
+              <li>Use JSON to reload or post-process results.</li>
+              <li>Use curve/surface images for slide decks.</li>
+            </ul>
+          </details>
+        </details>
+
+        <h2>Back To Part I</h2>
+        <div class="guide-link-grid">
+          <a href="/docs/interfaces-basics.html">Open Interface Guide I: Core Basics</a>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

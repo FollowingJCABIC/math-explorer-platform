@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Math Explorer Docs - Operations</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/docs/style.css" />
+  </head>
+  <body>
+    <div class="docs-layout">
+      <aside class="docs-sidebar">
+        <h2 class="brand">Math Explorer Docs</h2>
+        <p class="sidebar-meta">Readable guide for students and instructors.</p>
+        <nav>
+          <ul class="nav-list">
+            <li><a href="/docs/index.html">Tutorial</a></li>
+            <li><a class="active" href="/docs/operations.html">Operation Reference</a></li>
+            <li><a href="/docs/engines.html">Engine Guide</a></li>
+            <li><a href="/docs/interfaces-basics.html">Interface Guide I</a></li>
+            <li><a href="/docs/interfaces-workflows.html">Interface Guide II</a></li>
+          </ul>
+        </nav>
+        <a class="home-link" href="/">Back To App</a>
+      </aside>
+
+      <main class="docs-main">
+        <h1>Operation Reference</h1>
+        <p class="muted">
+          Use this page to validate your input format before running.
+        </p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Operation</th>
+              <th>Input Format</th>
+              <th>Example</th>
+              <th>Typical Use</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>evaluate</strong></td>
+              <td>Expression</td>
+              <td><code>sin(pi/4)^2 + cos(pi/4)^2</code></td>
+              <td>Numeric approximation</td>
+            </tr>
+            <tr>
+              <td><strong>simplify</strong></td>
+              <td>Symbolic expression</td>
+              <td><code>(x^3 - 1)/(x - 1)</code></td>
+              <td>Algebra simplification</td>
+            </tr>
+            <tr>
+              <td><strong>factor</strong></td>
+              <td>Integer or expression</td>
+              <td><code>360</code> or <code>x^4 - 1</code></td>
+              <td>Prime/polynomial factorization</td>
+            </tr>
+            <tr>
+              <td><strong>expand</strong></td>
+              <td>Expression</td>
+              <td><code>(x + 2)^4</code></td>
+              <td>Polynomial expansion</td>
+            </tr>
+            <tr>
+              <td><strong>differentiate</strong></td>
+              <td>Expression in chosen variable</td>
+              <td><code>sin(x^2) + x^3</code></td>
+              <td>Derivatives</td>
+            </tr>
+            <tr>
+              <td><strong>integrate</strong></td>
+              <td>Expression in chosen variable</td>
+              <td><code>x^2 + cos(x)</code></td>
+              <td>Indefinite integrals</td>
+            </tr>
+            <tr>
+              <td><strong>solve</strong></td>
+              <td>Equation with <code>=</code> or expression</td>
+              <td><code>x^2 - 5*x + 6 = 0</code></td>
+              <td>Find roots/solutions</td>
+            </tr>
+            <tr>
+              <td><strong>is_prime</strong></td>
+              <td>Single integer</td>
+              <td><code>104729</code></td>
+              <td>Primality testing</td>
+            </tr>
+            <tr>
+              <td><strong>gcd</strong></td>
+              <td>Two integers with comma</td>
+              <td><code>84,18</code></td>
+              <td>Greatest common divisor</td>
+            </tr>
+            <tr>
+              <td><strong>lcm</strong></td>
+              <td>Two integers with comma</td>
+              <td><code>21,6</code></td>
+              <td>Least common multiple</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>Notes For Teachers</h2>
+        <ul class="bullet-list">
+          <li>Use the same query with multiple engines and ask students to explain differences.</li>
+          <li>For number theory sessions, use <strong>is_prime</strong>, <strong>factor</strong>, <strong>gcd</strong>, <strong>lcm</strong> heavily.</li>
+          <li>For multivariable ideas, use symbolic forms now and add plotting/3D extensions later.</li>
+        </ul>
+
+        <h2>Notebook Runner Line Formats</h2>
+        <p class="muted">
+          One line is one cell. Keep the separator as <code>|</code>.
+        </p>
+        <div class="card-grid">
+          <article class="card">
+            <h3>RUN</h3>
+            <p class="code">RUN|operation|query|variable|engine1,engine2</p>
+          </article>
+          <article class="card">
+            <h3>CURVE</h3>
+            <p class="code">CURVE|expression|var|xMin|xMax|points|engine</p>
+          </article>
+          <article class="card">
+            <h3>SURFACE</h3>
+            <p class="code">SURFACE|expression|xVar|yVar|xMin|xMax|yMin|yMax|steps|engine</p>
+          </article>
+          <article class="card">
+            <h3>NOTE</h3>
+            <p class="code">NOTE|anything you want in the exploration log</p>
+          </article>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

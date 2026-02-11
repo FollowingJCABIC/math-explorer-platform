@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Math Explorer Docs - Interface Guide I</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/docs/style.css" />
+  </head>
+  <body>
+    <div class="docs-layout">
+      <aside class="docs-sidebar">
+        <h2 class="brand">Math Explorer Docs</h2>
+        <p class="sidebar-meta">Readable guide for students and instructors.</p>
+        <nav>
+          <ul class="nav-list">
+            <li><a href="/docs/index.html">Tutorial</a></li>
+            <li><a href="/docs/operations.html">Operation Reference</a></li>
+            <li><a href="/docs/engines.html">Engine Guide</a></li>
+            <li><a class="active" href="/docs/interfaces-basics.html">Interface Guide I</a></li>
+            <li><a href="/docs/interfaces-workflows.html">Interface Guide II</a></li>
+          </ul>
+        </nav>
+        <a class="home-link" href="/">Back To App</a>
+      </aside>
+
+      <main class="docs-main">
+        <h1>Interface Guide I: Core Basics</h1>
+        <p class="muted">
+          This page explains each interface in first-use mode. If you are new,
+          follow this page first, then continue to Interface Guide II.
+        </p>
+
+        <div class="hint">
+          Goal: learn one stable routine for every room page. Open one room, run
+          a query, render one curve, render one surface, then save one note.
+        </div>
+
+        <h2>How To Use This Page</h2>
+        <p class="muted">
+          The sections below are nested. Open one interface at a time to keep
+          your workflow simple.
+        </p>
+
+        <details class="nested-guide" open>
+          <summary>Computation Window</summary>
+          <p class="guide-note">
+            Use this panel to run operations like evaluate, simplify, factor,
+            solve, gcd, and lcm.
+          </p>
+          <details open>
+            <summary>Quick Start</summary>
+            <ol class="step-list">
+              <li>Choose an operation from the menu.</li>
+              <li>Click <strong>Use Suggested Example</strong>.</li>
+              <li>Edit the query and variable if needed.</li>
+              <li>Click <strong>Run Query</strong>.</li>
+            </ol>
+          </details>
+          <details>
+            <summary>Common Errors</summary>
+            <ul class="bullet-list">
+              <li>Using the wrong input shape for the chosen operation.</li>
+              <li>Forgetting comma format for <code>gcd</code> and <code>lcm</code>.</li>
+              <li>Running a symbolic operation in an engine that does not support it.</li>
+            </ul>
+          </details>
+        </details>
+
+        <details class="nested-guide">
+          <summary>Results Cards</summary>
+          <p class="guide-note">
+            Every engine response appears as a card with status and timing.
+          </p>
+          <details open>
+            <summary>Read The Card</summary>
+            <ul class="bullet-list">
+              <li><strong>ok</strong>: operation succeeded.</li>
+              <li><strong>error</strong>: invalid query or unsupported operation.</li>
+              <li><strong>unavailable</strong>: engine is offline or missing.</li>
+              <li>Use timing to compare engine performance.</li>
+            </ul>
+          </details>
+          <details>
+            <summary>What To Do When Results Differ</summary>
+            <ol class="step-list">
+              <li>Re-check query format.</li>
+              <li>Run same query in All Engines Lab.</li>
+              <li>Record differences in the Exploration Notebook.</li>
+            </ol>
+          </details>
+        </details>
+
+        <details class="nested-guide">
+          <summary>Visual Windows (Curve + Surface)</summary>
+          <p class="guide-note">
+            Use visuals to connect symbolic or numeric expressions to shape.
+          </p>
+          <details open>
+            <summary>Curve Window: y = f(x)</summary>
+            <ol class="step-list">
+              <li>Set expression and variable.</li>
+              <li>Set x min/x max.</li>
+              <li>Choose points density.</li>
+              <li>Render and inspect the plotted trend.</li>
+            </ol>
+          </details>
+          <details>
+            <summary>Surface Window: z = f(x,y)</summary>
+            <ol class="step-list">
+              <li>Set expression with two variables.</li>
+              <li>Set x and y ranges.</li>
+              <li>Increase steps for finer detail.</li>
+              <li>Render and compare different expressions.</li>
+            </ol>
+          </details>
+        </details>
+
+        <details class="nested-guide">
+          <summary>Command Finder</summary>
+          <p class="guide-note">
+            Search prebuilt commands and apply them with one click.
+          </p>
+          <details open>
+            <summary>Best Use</summary>
+            <ul class="bullet-list">
+              <li>Type a keyword like <code>prime</code> or <code>surface</code>.</li>
+              <li>Filter by category chips.</li>
+              <li>Click <strong>Use</strong> to load fields.</li>
+              <li>Click <strong>Copy</strong> to paste into notes or runner.</li>
+            </ul>
+          </details>
+        </details>
+
+        <details class="nested-guide">
+          <summary>Notebook Runner + Exploration Notebook</summary>
+          <p class="guide-note">
+            These two interfaces turn one-off calculations into a reusable
+            workflow.
+          </p>
+          <details open>
+            <summary>Notebook Runner Cell Types</summary>
+            <p class="code">RUN|operation|query|variable|engine1,engine2</p>
+            <p class="code">CURVE|expression|var|xMin|xMax|points|engine</p>
+            <p class="code">SURFACE|expression|xVar|yVar|xMin|xMax|yMin|yMax|steps|engine</p>
+            <p class="code">NOTE|text</p>
+          </details>
+          <details>
+            <summary>Exploration Notebook Basics</summary>
+            <ul class="bullet-list">
+              <li>Runs and visual renders are logged automatically.</li>
+              <li>Add manual notes for interpretation.</li>
+              <li>Export to Markdown, JSON, and image files.</li>
+            </ul>
+          </details>
+        </details>
+
+        <h2>Continue To Part II</h2>
+        <div class="guide-link-grid">
+          <a href="/docs/interfaces-workflows.html">Open Interface Guide II: Workflows + Teaching Patterns</a>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

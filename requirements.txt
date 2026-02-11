@@ -1,0 +1,4 @@
+# Core app runs on Python standard library only.
+# Install optional engines separately if desired:
+#   pip install sympy
+#   SageMath and PARI/GP are external system installs.

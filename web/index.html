@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Math Explorer Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/landing.css" />
+  </head>
+  <body>
+    <main class="landing">
+      <header class="hero">
+        <p class="eyebrow">Math Explorer Platform</p>
+        <h1>Engine Rooms + Visual Labs</h1>
+        <p class="subtitle">
+          Start here, then enter one of four engine rooms (SageMath, PARI/GP,
+          SymPy, Python) or the all-engine lab for side-by-side comparison.
+        </p>
+        <p id="engine-status" class="status-line">Loading engine status...</p>
+      </header>
+
+      <section class="panel">
+        <h2>Choose A Room</h2>
+        <div id="room-grid" class="room-grid">
+          <a class="room-card" data-engine-id="python" href="/rooms/python.html">
+            <h3>Python Room</h3>
+            <p>Fast numeric and number-theory fallback.</p>
+            <p class="room-status">Checking availability...</p>
+          </a>
+          <a class="room-card" data-engine-id="sympy" href="/rooms/sympy.html">
+            <h3>SymPy Room</h3>
+            <p>Symbolic algebra and calculus workflow.</p>
+            <p class="room-status">Checking availability...</p>
+          </a>
+          <a class="room-card" data-engine-id="sage" href="/rooms/sage.html">
+            <h3>SageMath Room</h3>
+            <p>Big-system CAS and advanced math ecosystem.</p>
+            <p class="room-status">Checking availability...</p>
+          </a>
+          <a class="room-card" data-engine-id="pari" href="/rooms/pari.html">
+            <h3>PARI/GP Room</h3>
+            <p>Deep number theory and arithmetic speed.</p>
+            <p class="room-status">Checking availability...</p>
+          </a>
+          <a class="room-card all-room" href="/rooms/all.html">
+            <h3>All Engines Lab</h3>
+            <p>Run one query across all available engines.</p>
+            <p class="room-status">Light docs, maximum comparison.</p>
+          </a>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Readable Guides</h2>
+        <div class="link-grid">
+          <a href="/docs/index.html">Tutorial Walkthrough</a>
+          <a href="/docs/operations.html">Operation Reference</a>
+          <a href="/docs/engines.html">Engine Guide + Setup</a>
+          <a href="/docs/interfaces-basics.html">Interface Guide I: Basics</a>
+          <a href="/docs/interfaces-workflows.html">Interface Guide II: Workflows</a>
+        </div>
+      </section>
+    </main>
+
+    <script src="/landing.js" type="module"></script>
+  </body>
+</html>

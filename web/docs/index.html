@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Math Explorer Docs - Tutorial</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/docs/style.css" />
+  </head>
+  <body>
+    <div class="docs-layout">
+      <aside class="docs-sidebar">
+        <h2 class="brand">Math Explorer Docs</h2>
+        <p class="sidebar-meta">Readable guide for students and instructors.</p>
+        <nav>
+          <ul class="nav-list">
+            <li><a class="active" href="/docs/index.html">Tutorial</a></li>
+            <li><a href="/docs/operations.html">Operation Reference</a></li>
+            <li><a href="/docs/engines.html">Engine Guide</a></li>
+            <li><a href="/docs/interfaces-basics.html">Interface Guide I</a></li>
+            <li><a href="/docs/interfaces-workflows.html">Interface Guide II</a></li>
+          </ul>
+        </nav>
+        <a class="home-link" href="/">Back To App</a>
+      </aside>
+
+      <main class="docs-main">
+        <h1>Tutorial: First 10 Minutes</h1>
+        <p class="muted">
+          Use this flow every time: choose operation, enter query in the expected
+          format, select engines, run, compare results.
+        </p>
+
+        <h2>Step-by-Step Workflow</h2>
+        <ol class="step-list">
+          <li>Open the app home page.</li>
+          <li>Pick an operation from the Operation menu.</li>
+          <li>Click <strong>Use Suggested Example</strong> once to load a valid input format.</li>
+          <li>Replace with your own expression or integer values.</li>
+          <li>Select one or more available engines.</li>
+          <li>Click <strong>Run Query</strong>.</li>
+          <li>Compare outputs and timing in the result cards.</li>
+        </ol>
+
+        <div class="hint">
+          When engines disagree, that is useful. It usually means assumptions differ,
+          or one engine cannot handle that query shape.
+        </div>
+
+        <h2>Notebook Runner (Single Panel)</h2>
+        <p class="muted">
+          Use one text panel to run many cells in sequence and get stacked outputs.
+        </p>
+        <div class="card">
+          <p class="code">RUN|evaluate|sin(pi/4)^2 + cos(pi/4)^2|x</p>
+          <p class="code">RUN|factor|1234567890|x|pari,python</p>
+          <p class="code">CURVE|sin(x)*exp(-x^2/20)|x|-12|12|260|python</p>
+          <p class="code">SURFACE|sin(x)*cos(y)|x|y|-6|6|-6|6|44|python</p>
+          <p class="code">NOTE|What changed across engines?</p>
+        </div>
+
+        <h2>Starter Activities For Class</h2>
+        <div class="card-grid">
+          <article class="card">
+            <h3>Algebra Simplify</h3>
+            <p>Operation: <strong>simplify</strong></p>
+            <p class="code">(x^3 - 1)/(x - 1)</p>
+            <p>Expected: <span class="code">x^2 + x + 1</span></p>
+          </article>
+          <article class="card">
+            <h3>Derivative Check</h3>
+            <p>Operation: <strong>differentiate</strong></p>
+            <p class="code">sin(x^2) + x^3</p>
+            <p>Discuss chain rule in output.</p>
+          </article>
+          <article class="card">
+            <h3>Prime Investigation</h3>
+            <p>Operation: <strong>is_prime</strong></p>
+            <p class="code">104729</p>
+            <p>Try nearby numbers and compare.</p>
+          </article>
+        </div>
+
+        <h2>Troubleshooting</h2>
+        <ul class="bullet-list">
+          <li>If no engine checkboxes are active, go to Engine Guide and install missing tools.</li>
+          <li>If a query fails, check operation format first in Operation Reference.</li>
+          <li>If symbolic operations fail, install SymPy or SageMath.</li>
+        </ul>
+      </main>
+    </div>
+  </body>
+</html>
